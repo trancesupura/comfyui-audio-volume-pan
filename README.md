@@ -1,12 +1,12 @@
 # ComfyUI Audio Volume & Pan Automation
 
-![Icon](icon.png)
-
 [English](#english) | [日本語](#%E6%97%A5%E6%9C%AC%E8%AA%9E)
 
 ---
 
 ## English
+
+![Icon](icon.png)
 
 A fast, zero-extra-dependency ComfyUI custom node for keyframe-based **Volume (-60 dB to +12 dB / 0% to 398%)** and **LR Balance / Pan (L100 to C to R100)** automation with dual stacked waveform panels, 4 easing curves, a zoomable timeline, seek bar, and real-time Web Audio A/B preview.
 
@@ -81,6 +81,8 @@ Search for **ComfyUI Audio Volume & Pan** in ComfyUI Manager and click **Install
 
 ## 日本語
 
+![Icon](icon.png)
+
 追加の外部ライブラリ不要（ゼロ依存）で動作する、キーフレームベースの **音量（-60 dB 〜 +12 dB / 0% 〜 398%）** と **LRバランス／パン（L100 〜 C 〜 R100）** のオートメーション用 ComfyUI カスタムノードです。上下2段の波形パネル、4種のイージングカーブ、ズーム可能なタイムライン、シークバー、リアルタイム Web Audio A/B 試聴機能を備えています。
 
 ### 主な機能
@@ -152,4 +154,4 @@ ComfyUI Manager で **ComfyUI Audio Volume & Pan** を検索し、**Install** �
 
 ## License
 
-See [LICENSE](LICENSE) for details.
+MIT License
