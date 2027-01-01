@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-audio-volume-pan"
 description = "A fast, zero-extra-dependency ComfyUI custom node for keyframe-based Volume (-60 dB to +12 dB) and LR Balance/Pan automation with dual stacked waveform panels, 4 easing curves, zoomable timeline, seek bar, and real-time Web Audio A/B preview."
-version = "1.0.0"
+version = "1.0.1"
 license = { file = "LICENSE" }
 dependencies = []
 
