@@ -1,6 +1,7 @@
 import json
 import math
 import os
+import re
 import uuid
 import wave
 
@@ -174,19 +175,27 @@ def _compute_waveform_peaks(audio_2ch, num_bins=1024):
     return norm_list, raw_list, pan_list
 
 
+def _sanitize_node_id(raw_id):
+    cleaned = re.sub(r"[^a-zA-Z0-9_-]", "_", str(raw_id or "0"))
+    return cleaned[:64] if cleaned else "0"
+
+
 def _save_preview_wav(audio_2ch, sr, unique_id):
     temp_dir = folder_paths.get_temp_directory()
     sub = "avp_preview"
-    out_dir = os.path.join(temp_dir, sub)
+    out_dir = os.path.realpath(os.path.join(temp_dir, sub))
     os.makedirs(out_dir, exist_ok=True)
 
-    prefix = f"avp_{unique_id}_"
+    safe_id = _sanitize_node_id(unique_id)
+    prefix = f"avp_{safe_id}_"
     for fn in os.listdir(out_dir):
         if fn.startswith(prefix) and fn.endswith(".wav"):
-            try:
-                os.remove(os.path.join(out_dir, fn))
-            except OSError:
-                pass
+            old_path = os.path.realpath(os.path.join(out_dir, fn))
+            if os.path.commonpath([out_dir, old_path]) == out_dir:
+                try:
+                    os.remove(old_path)
+                except OSError:
+                    pass
 
     peak = float(np.max(np.abs(audio_2ch))) if audio_2ch.size > 0 else 0.0
     scale = 1.0
@@ -196,7 +205,9 @@ def _save_preview_wav(audio_2ch, sr, unique_id):
         data = audio_2ch / scale
 
     filename = f"{prefix}{uuid.uuid4().hex[:8]}.wav"
-    filepath = os.path.join(out_dir, filename)
+    filepath = os.path.realpath(os.path.join(out_dir, filename))
+    if os.path.commonpath([out_dir, filepath]) != out_dir:
+        raise ValueError("Invalid preview file path.")
 
     interleaved = np.clip(data.T, -1.0, 1.0)
     pcm16 = (interleaved * 32767.0).astype(np.int16)
